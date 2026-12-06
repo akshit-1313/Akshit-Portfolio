@@ -235,81 +235,107 @@
   mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
 }
 
-/* Hero diagram: one failure travels through the classifier, then the verdicts light up in turn. */
-@keyframes travel {
-  0% {
-    transform: translateY(-6px);
-    opacity: 0;
-  }
-  15%,
-  70% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(46px);
-    opacity: 0;
-  }
+/* ---------------------------------------------------------------------------
+   Hero diagram. One example failure every 2.4 s (a full cycle of three is 7.2 s):
+   0.00-0.85 s  the dot runs down to classify()
+   0.85-1.15 s  classify() flashes
+   1.10-1.80 s  the dot runs along the branch to its verdict
+   1.80-2.30 s  the verdict lights up
+   Example 1 (503) goes left to RETRYABLE, 2 (404) to TERMINAL, 3 (422) right to POISON.
+   --------------------------------------------------------------------------- */
+.branch {
+  /* From the centre of the first verdict column to the centre of the third (columns are 1fr, gap 0.5rem). */
+  width: calc((200% + 1rem) / 3);
 }
-@keyframes verdict {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 transparent;
-  }
-  8%,
-  26% {
-    box-shadow: 0 0 0 3px var(--glow);
-  }
-  34% {
-    box-shadow: 0 0 0 0 transparent;
-  }
-}
-.packet {
-  animation: travel 2.4s cubic-bezier(0.55, 0, 0.45, 1) infinite;
-}
-.verdict-pulse {
-  animation: verdict 7.2s ease-in-out infinite;
-}
-.verdict-pulse:nth-child(2) {
-  animation-delay: 2.4s;
-}
-.verdict-pulse:nth-child(3) {
-  animation-delay: 4.8s;
+.dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* The example status code changes in step with the verdict that lights up. */
+@keyframes dot-in {
+  0% { top: 0; opacity: 0; }
+  4% { opacity: 1; }
+  35% { top: 100%; opacity: 1; }
+  37%, 100% { top: 100%; opacity: 0; }
+}
+.dot-in {
+  left: 50%;
+  animation: dot-in 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes classify-flash {
+  0%, 34% { box-shadow: 0 0 0 0 transparent; }
+  38%, 46% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); }
+  52%, 100% { box-shadow: 0 0 0 0 transparent; }
+}
+.classify {
+  animation: classify-flash 2.4s ease-out infinite;
+}
+
+/* Branch dots run on the 7.2 s cycle, each starting 2.4 s after the previous one. */
+@keyframes dot-b0 {
+  0%, 15% { left: 50%; top: -0.75rem; opacity: 0; }
+  15.5% { left: 50%; top: -0.75rem; opacity: 1; }
+  17% { left: 50%; top: 0; opacity: 1; }
+  22% { left: 0; top: 0; opacity: 1; }
+  25% { left: 0; top: 100%; opacity: 1; }
+  26.5%, 100% { left: 0; top: 100%; opacity: 0; }
+}
+@keyframes dot-b1 {
+  0%, 17% { left: 50%; top: -0.75rem; opacity: 0; }
+  17.5% { left: 50%; top: -0.75rem; opacity: 1; }
+  25% { left: 50%; top: 100%; opacity: 1; }
+  26.5%, 100% { left: 50%; top: 100%; opacity: 0; }
+}
+@keyframes dot-b2 {
+  0%, 15% { left: 50%; top: -0.75rem; opacity: 0; }
+  15.5% { left: 50%; top: -0.75rem; opacity: 1; }
+  17% { left: 50%; top: 0; opacity: 1; }
+  22% { left: 100%; top: 0; opacity: 1; }
+  25% { left: 100%; top: 100%; opacity: 1; }
+  26.5%, 100% { left: 100%; top: 100%; opacity: 0; }
+}
+.dot-b0 { animation: dot-b0 7.2s linear infinite; }
+.dot-b1 { animation: dot-b1 7.2s linear infinite 2.4s; }
+.dot-b2 { animation: dot-b2 7.2s linear infinite 4.8s; }
+
+@keyframes verdict-on {
+  0%, 24.5% { box-shadow: 0 0 0 0 transparent; transform: none; }
+  26%, 31% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow) 30%, transparent);
+    transform: translateY(-2px);
+  }
+  33.3%, 100% { box-shadow: 0 0 0 0 transparent; transform: none; }
+}
+.verdict { animation: verdict-on 7.2s ease-out infinite; }
+.verdict:nth-child(2) { animation-delay: 2.4s; }
+.verdict:nth-child(3) { animation-delay: 4.8s; }
+
+/* The example failure changes in step with the dot. */
 @keyframes cycle {
-  0%,
-  31% {
-    opacity: 1;
-  }
-  34%,
-  100% {
-    opacity: 0;
-  }
+  0%, 31% { opacity: 1; }
+  34%, 100% { opacity: 0; }
 }
-.code-cycle {
-  display: grid;
-}
+.code-cycle { display: grid; }
 .code-cycle > span {
   grid-area: 1 / 1;
   opacity: 0;
   animation: cycle 7.2s linear infinite;
 }
-.code-cycle > span:nth-child(2) {
-  animation-delay: 2.4s;
-}
-.code-cycle > span:nth-child(3) {
-  animation-delay: 4.8s;
-}
+.code-cycle > span:nth-child(2) { animation-delay: 2.4s; }
+.code-cycle > span:nth-child(3) { animation-delay: 4.8s; }
+
 @media (prefers-reduced-motion: reduce) {
-  .packet {
-    display: none;
-  }
-  .code-cycle > span,
-  .verdict-pulse {
-    animation: none !important;
-  }
-  .code-cycle > span:first-child {
-    opacity: 1;
-  }
+  .dot { display: none; }
+  .classify,
+  .verdict,
+  .code-cycle > span { animation: none !important; }
+  .code-cycle > span:first-child { opacity: 1; }
 }

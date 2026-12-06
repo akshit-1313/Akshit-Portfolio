@@ -1,36 +1,62 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
-import { hero, person, project } from '../data/site';
+import { hero, person } from '../data/site';
 import { withBase } from '../lib/url';
 
-const verdictStyle: Record<string, { box: string; glow: string; action: string }> = {
-  retry: { box: 'border-retry/40 bg-retry-soft text-retry', glow: 'var(--retry-soft)', action: 'retry with backoff' },
-  terminal: { box: 'border-terminal/40 bg-terminal-soft text-terminal', glow: 'var(--terminal-soft)', action: 'a person fixes it' },
-  poison: { box: 'border-poison/40 bg-poison-soft text-poison', glow: 'var(--poison-soft)', action: 'quarantine' },
-};
+// The photo is optional: put a square-ish headshot at src/assets/photo.(jpg|jpeg|png|webp) to show it.
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photo.{jpg,jpeg,png,webp}', { eager: true });
+const photo = Object.values(photos)[0]?.default;
+
+// The diagram cycles through three example failures; each one travels to its verdict.
+const verdicts = [
+  { key: 'RETRYABLE', action: 'retry with backoff', box: 'border-retry/40 bg-retry-soft text-retry', glow: 'var(--retry)' },
+  { key: 'TERMINAL', action: 'a person fixes it', box: 'border-terminal/40 bg-terminal-soft text-terminal', glow: 'var(--terminal)' },
+  { key: 'POISON', action: 'quarantine', box: 'border-poison/40 bg-poison-soft text-poison', glow: 'var(--poison)' },
+];
 ---
 
 <section id="top" class="relative overflow-hidden">
   <div class="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden="true"></div>
 
-  <div class="container-page grid grid-cols-1 items-center gap-12 pb-20 pt-14 sm:pt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:pb-28 lg:pt-24">
+  <div
+    class="container-page grid grid-cols-1 items-center gap-12 pb-20 pt-14 sm:pt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:pb-28 lg:pt-24"
+  >
     <div>
-      <p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink-2">
-        <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-        {person.role} · {person.location}
-      </p>
+      <div class="flex items-center gap-4">
+        {
+          photo && (
+            <Image
+              src={photo}
+              alt={person.name}
+              width={144}
+              height={144}
+              fit="cover"
+              loading="eager"
+              fetchpriority="high"
+              class="ml-1 size-[4.5rem] rounded-full object-cover ring-1 ring-line-strong ring-offset-4 ring-offset-bg"
+            />
+          )
+        }
+        <div>
+          <p class="text-lg font-semibold tracking-tight text-ink">{person.name}</p>
+          <p class="mt-0.5 flex items-center gap-1.5 text-sm text-muted">
+            <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            {person.role} · {person.location}
+          </p>
+        </div>
+      </div>
 
-      <h1 class="mt-6 text-[2.6rem] font-[680] leading-[1.02] tracking-[-0.035em] text-ink text-balance sm:text-6xl lg:text-[4.1rem]">
+      <h1 class="mt-8 text-[2.6rem] font-[680] leading-[1.02] tracking-[-0.035em] text-ink text-balance sm:text-6xl lg:text-[4.1rem]">
         {hero.headline}
       </h1>
 
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-2 text-pretty">
-        <span class="sr-only">{person.name}. </span>{hero.lead}
-      </p>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-2 text-pretty">{hero.lead}</p>
 
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="#project" class="btn btn-primary">
-          See apex-resilience
+        <a href="#projects" class="btn btn-primary">
+          See my projects
           <Icon name="arrow-right" size={16} />
         </a>
         <a href={withBase(person.cv)} download class="btn btn-ghost">
@@ -51,15 +77,17 @@ const verdictStyle: Record<string, { box: string; glow: string; action: string }
       </dl>
     </div>
 
-    <!-- Diagram of apex-resilience's core idea: classification comes before retry. -->
-    <figure class="card relative mx-auto w-full max-w-md p-5 shadow-[0_1px_0_0_var(--line),0_30px_60px_-30px_rgb(0_0_0/0.25)] sm:p-6">
+    <!-- How a failing integration call is handled: classification comes before retry. -->
+    <figure
+      class="card relative mx-auto w-full max-w-md p-5 shadow-[0_1px_0_0_var(--line),0_30px_60px_-30px_rgb(0_0_0/0.25)] sm:p-6"
+    >
       <div class="flex items-center justify-between">
         <div class="flex gap-1.5" aria-hidden="true">
           <span class="size-2.5 rounded-full bg-line-strong"></span>
           <span class="size-2.5 rounded-full bg-line-strong"></span>
           <span class="size-2.5 rounded-full bg-line-strong"></span>
         </div>
-        <span class="font-mono text-xs text-muted">{project.name}</span>
+        <span class="font-mono text-xs text-muted">integration-failures.log</span>
       </div>
 
       <div class="mt-5 rounded-xl border border-line bg-surface-2 px-4 py-3">
@@ -78,38 +106,35 @@ const verdictStyle: Record<string, { box: string; glow: string; action: string }
         </div>
       </div>
 
+      <!-- Stem: input to classifier -->
       <div class="relative mx-auto h-14 w-px bg-line-strong" aria-hidden="true">
-        <span class="packet absolute -left-[3px] top-0 size-[7px] rounded-full bg-accent"></span>
+        <span class="dot dot-in"></span>
       </div>
 
-      <div class="rounded-xl bg-ink px-4 py-3 text-center font-mono text-sm text-bg">
+      <div class="classify rounded-xl bg-ink px-4 py-3 text-center font-mono text-sm text-bg">
         classify<span class="opacity-60">(failure)</span>
       </div>
 
-      <div class="relative mx-auto h-6 w-[calc(66.666%+0.5rem)] border-x border-t border-line-strong" aria-hidden="true">
-        <span class="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-line-strong"></span>
+      <!-- Branches: classifier to each verdict. Left, middle and right line up with the three columns below. -->
+      <div class="branch relative mx-auto mt-3 h-6 border-x border-t border-line-strong" aria-hidden="true">
+        <span class="absolute left-1/2 -top-3 h-[calc(100%+0.75rem)] w-px -translate-x-1/2 bg-line-strong"></span>
+        <span class="dot dot-b0"></span>
+        <span class="dot dot-b1"></span>
+        <span class="dot dot-b2"></span>
       </div>
 
       <ul class="grid grid-cols-3 gap-2">
         {
-          project.verdicts.map((v) => {
-            const s = verdictStyle[v.tone];
-            return (
-              <li
-                class:list={['verdict-pulse rounded-xl border px-2 py-3 text-center', s.box]}
-                style={`--glow: ${s.glow}`}
-              >
-                <span class="block font-mono text-[0.7rem] font-semibold tracking-wide">{v.key}</span>
-                <span class="mt-1 block text-[0.72rem] leading-tight text-ink-2">{s.action}</span>
-              </li>
-            );
-          })
+          verdicts.map((v) => (
+            <li class:list={['verdict rounded-xl border px-2 py-3 text-center', v.box]} style={`--glow: ${v.glow}`}>
+              <span class="block font-mono text-[0.7rem] font-semibold tracking-wide">{v.key}</span>
+              <span class="mt-1 block text-[0.72rem] leading-tight text-ink-2">{v.action}</span>
+            </li>
+          ))
         }
       </ul>
 
-      <figcaption class="mt-5 text-center text-[0.8125rem] text-muted">
-        Classification comes before retry.
-      </figcaption>
+      <figcaption class="mt-5 text-center text-[0.8125rem] text-muted">Classification comes before retry.</figcaption>
     </figure>
   </div>
 </section>

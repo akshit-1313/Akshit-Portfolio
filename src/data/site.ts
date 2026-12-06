@@ -31,90 +31,99 @@ export const hero = {
   ],
 };
 
-export const project = {
-  name: 'apex-resilience',
-  tagline: 'Decide what to retry. Retry it safely. Park what will never succeed.',
-  summary:
-    'An open-source Apex library for Salesforce integrations that fail gracefully. Most retry frameworks assume a failure is worth retrying and only ask how many times. apex-resilience makes that decision its main abstraction: every failure gets one of three verdicts before anything is retried.',
-  repo: 'https://github.com/akshit-1313/apex-resilience',
-  article: 'https://github.com/akshit-1313/apex-resilience/blob/main/docs/article.md',
-  install: 'https://github.com/akshit-1313/apex-resilience#installing',
-  adrs: 'https://github.com/akshit-1313/apex-resilience/tree/main/docs/adr',
-  badges: ['v0.1.0 released', 'Unlocked package', 'MIT licence'],
-  verdicts: [
-    {
-      key: 'RETRYABLE',
-      tone: 'retry',
-      meaning: 'Transient. The same request can succeed later, so retry it with backoff.',
-      examples: 'Timeouts · 429 · most 5xx · UNABLE_TO_LOCK_ROW',
-    },
-    {
-      key: 'TERMINAL',
-      tone: 'terminal',
-      meaning: 'Something outside the message must be fixed first. A person fixes the cause, then replays.',
-      examples: '401 · 403 · 404 · 409 · missing master data',
-    },
-    {
-      key: 'POISON',
-      tone: 'poison',
-      meaning: 'Only a different message can succeed. Quarantine it instead of filling the queue.',
-      examples: 'Unparseable payload · 400 · 422 · repeated identical failures',
-    },
-  ],
-  features: [
-    {
-      title: 'Failure classifiers',
-      body: 'HTTP responses (status codes and SOAP 1.1/1.2 faults), callout exceptions, DML errors and other Apex exceptions, all behind one FailureClassifier interface.',
-    },
-    {
-      title: 'Durable request ledger',
-      body: 'Each request is a record on a custom object, attempted by a Queueable with a Transaction Finalizer, with optional idempotency keys and dead-lettering.',
-    },
-    {
-      title: 'Backoff and a sweeper',
-      body: 'Minute-granular exponential backoff with full jitter. A scheduled sweeper dispatches due work and recovers orphans whose job and Finalizer both died.',
-    },
-    {
-      title: 'Circuit breaker and bulkheads',
-      body: 'Per-integration policies in Custom Metadata: a circuit opens after repeated failures, and a concurrency cap keeps one integration from using the whole async allowance.',
-    },
-    {
-      title: 'Row-lock retries for batch DML',
-      body: 'Partial DML that queues only the rows that failed on UNABLE_TO_LOCK_ROW, and returns every other failure to the caller.',
-    },
-    {
-      title: 'Overrides without code',
-      body: 'Custom Metadata rules re-classify a failure for one integration, such as an ERP that reports a business error as a 500. Optional Nebula Logger integration through Callable.',
-    },
-  ],
-  stats: [
-    { value: '~2,500', label: 'lines of Apex' },
-    { value: '~3,700', label: 'lines of Apex tests' },
-    { value: '90%', label: 'coverage gate in CI' },
-    { value: '10', label: 'architecture decision records' },
-  ],
-  ci: 'Every pull request runs Prettier and Salesforce Code Analyzer, deploys to a fresh scratch org and runs the Apex tests behind a 90% org-wide coverage gate.',
-  // Taken from the project README.
-  code: `public class SapOrderHandler implements IntegrationRequestHandler {
-  public IntegrationFailure handle(IntegrationRequest__c request) {
-    HttpRequest call = new HttpRequest();
-    call.setEndpoint('callout:SAP_PI/orders');
-    call.setMethod('POST');
-    call.setBody(request.Payload__c);
-    HttpResponse response = new Http().send(call);
-    return response.getStatusCode() < 300
-      ? null
-      : IntegrationFailure.fromResponse(request.Integration__c, response);
-  }
-}
+// ---------------------------------------------------------------------------
+// Projects. Add a new object to the list to show another project.
+// `featured: true` gives a project the large card at the top (use it on one project);
+// every other project appears as a card in the grid below it.
+// Everything except name, kind, tagline, summary, tags and links is optional.
+// ---------------------------------------------------------------------------
 
-IntegrationRequests.submit(new IntegrationRequest__c(
-  Integration__c = 'SAP_PI_Orders',
-  Handler__c = 'SapOrderHandler',
-  Payload__c = JSON.serialize(order),
-  IdempotencyKey__c = 'ORDER-' + order.Id
-));`,
+export type ProjectLink = { label: string; href: string; icon: 'github' | 'book-open' | 'package' | 'arrow-up-right' };
+export type Project = {
+  name: string;
+  featured?: boolean;
+  kind: string; // short label above the name, e.g. 'Open source · Apex library'
+  tagline: string;
+  summary: string;
+  status?: string[]; // chips; the first one gets a green dot
+  tags: string[];
+  links: ProjectLink[];
+  ideas?: { key: string; tone: 'retry' | 'terminal' | 'poison'; meaning: string; examples: string }[];
+  highlights?: { title: string; body: string }[];
+  stats?: { value: string; label: string }[];
+  note?: string;
 };
+
+export const projects: Project[] = [
+  {
+    name: 'apex-resilience',
+    featured: true,
+    kind: 'Open source · Apex library',
+    tagline: 'Decide what to retry. Retry it safely. Park what will never succeed.',
+    summary:
+      'An Apex library for Salesforce integrations that fail gracefully. Most retry frameworks assume a failure is worth retrying and only ask how many times. apex-resilience decides first: every failure gets one of three verdicts before anything is retried.',
+    status: ['v0.1.0 released', 'Unlocked package', 'MIT licence'],
+    tags: ['Apex', 'Queueable', 'Transaction Finalizers', 'Custom Metadata', 'GitHub Actions'],
+    links: [
+      { label: 'View on GitHub', href: 'https://github.com/akshit-1313/apex-resilience', icon: 'github' },
+      { label: 'Read the write-up', href: 'https://github.com/akshit-1313/apex-resilience/blob/main/docs/article.md', icon: 'book-open' },
+      { label: 'Install the package', href: 'https://github.com/akshit-1313/apex-resilience#installing', icon: 'package' },
+    ],
+    ideas: [
+      {
+        key: 'RETRYABLE',
+        tone: 'retry',
+        meaning: 'Transient. The same request can succeed later, so retry it with backoff.',
+        examples: 'Timeouts · 429 · most 5xx · UNABLE_TO_LOCK_ROW',
+      },
+      {
+        key: 'TERMINAL',
+        tone: 'terminal',
+        meaning: 'Something outside the message must be fixed first. A person fixes the cause, then replays.',
+        examples: '401 · 403 · 404 · 409 · missing master data',
+      },
+      {
+        key: 'POISON',
+        tone: 'poison',
+        meaning: 'Only a different message can succeed. Quarantine it instead of filling the queue.',
+        examples: 'Unparseable payload · 400 · 422 · repeated identical failures',
+      },
+    ],
+    highlights: [
+      {
+        title: 'Failure classifiers',
+        body: 'HTTP responses (status codes and SOAP faults), callout exceptions, DML errors and other Apex exceptions, behind one interface.',
+      },
+      {
+        title: 'Durable request ledger',
+        body: 'Each request is a record, attempted by a Queueable with a Transaction Finalizer, with idempotency keys and dead-lettering.',
+      },
+      {
+        title: 'Backoff and a sweeper',
+        body: 'Exponential backoff with full jitter; a scheduled sweeper dispatches due work and recovers orphaned requests.',
+      },
+      {
+        title: 'Circuit breaker and bulkheads',
+        body: 'Per-integration policies in Custom Metadata stop one failing endpoint from using the whole async allowance.',
+      },
+      {
+        title: 'Row-lock retries for batch DML',
+        body: 'Partial DML that queues only the rows that failed on UNABLE_TO_LOCK_ROW and returns every other failure.',
+      },
+      {
+        title: 'Overrides without code',
+        body: 'Custom Metadata rules re-classify a failure for one integration, such as an ERP that reports a business error as a 500.',
+      },
+    ],
+    stats: [
+      { value: '~2,500', label: 'lines of Apex' },
+      { value: '~3,700', label: 'lines of Apex tests' },
+      { value: '90%', label: 'coverage gate in CI' },
+      { value: '10', label: 'architecture decision records' },
+    ],
+    note: 'Every pull request runs Prettier and Salesforce Code Analyzer, deploys to a fresh scratch org and runs the Apex tests behind a 90% coverage gate.',
+  },
+];
 
 export const experience = [
   {
