@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from './Icon.astro';
 import { hero, person } from '../data/site';
-import { withBase } from '../lib/url';
 
 // The photo is optional: put a square-ish headshot at src/assets/photo.(jpg|jpeg|png|webp) to show it.
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photo.{jpg,jpeg,png,webp}', { eager: true });
@@ -56,12 +55,12 @@ const verdicts = [
 
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="#projects" class="btn btn-primary">
-          See my projects
+          See my work
           <Icon name="arrow-right" size={16} />
         </a>
-        <a href={withBase(person.cv)} download class="btn btn-ghost">
-          <Icon name="download" size={16} />
-          Download CV
+        <a href="#contact" class="btn btn-ghost">
+          <Icon name="mail" size={16} />
+          Get in touch
         </a>
       </div>
 

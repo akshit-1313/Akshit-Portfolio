@@ -11,14 +11,11 @@ const others = projects.filter((p) => !p.featured);
   <div class="container-page">
     <div class="max-w-2xl">
       <p class="eyebrow">Projects</p>
-      <h2 id="projects-title" class="section-title mt-3">Things I’ve built</h2>
-      <p class="mt-4 text-lg leading-relaxed text-ink-2">
-        Salesforce projects I can share in full, code and reasoning included.
-      </p>
+      <h2 id="projects-title" class="section-title mt-3">What I’ve built</h2>
     </div>
 
     <div class="mt-12 space-y-6">
-      {featured.map((p) => <FeaturedProject project={p} />)}
+      {featured.map((p) => <FeaturedProject project={p} showLabel={projects.length > 1} />)}
       {
         others.length > 0 && (
           <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

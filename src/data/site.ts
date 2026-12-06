@@ -23,11 +23,11 @@ export const site = {
 
 export const hero = {
   headline: 'Salesforce integrations that fail gracefully.',
-  lead: 'I’m a Salesforce Developer with 2+ years of end-to-end delivery. I build integrations between Salesforce and external systems with Apex, custom REST endpoints and batch processing, and develop in Apex, LWC, Aura, Visualforce, Flows and Experience Cloud.',
+  lead: 'I’m a Salesforce Developer with 2+ years of end-to-end delivery. I build integrations between Salesforce and external systems with custom Apex REST endpoints and batch processing, and develop with LWC, Aura, Visualforce, Flows and Experience Cloud.',
   facts: [
     { value: '2+ yrs', label: 'Salesforce development' },
-    { value: 'PD I', label: 'Salesforce certified' },
-    { value: 'v0.1.0', label: 'Open-source Apex library' },
+    { value: 'PD I', label: 'Salesforce Platform Developer I' },
+    { value: '4', label: 'external systems integrated' },
   ],
 };
 
@@ -116,12 +116,12 @@ export const projects: Project[] = [
       },
     ],
     stats: [
-      { value: '~2,500', label: 'lines of Apex' },
-      { value: '~3,700', label: 'lines of Apex tests' },
-      { value: '90%', label: 'coverage gate in CI' },
+      { value: '4', label: 'failure classifiers, one per failure kind' },
+      { value: '1.4', label: 'lines of tests per line of library code' },
+      { value: '90%', label: 'test coverage gate in CI' },
       { value: '10', label: 'architecture decision records' },
     ],
-    note: 'Every pull request runs Prettier and Salesforce Code Analyzer, deploys to a fresh scratch org and runs the Apex tests behind a 90% coverage gate.',
+    note: 'Every pull request runs Prettier and Salesforce Code Analyzer, then deploys to a fresh scratch org and runs the Apex tests.',
   },
 ];
 
@@ -134,9 +134,10 @@ export const experience = [
     points: [
       'Own end-to-end delivery across client engagements spanning Sales, Purchase, Inventory and Service processes.',
       'Build inbound Apex REST endpoints and batch processors that ingest nested JSON payloads from third-party systems and map them across related objects in a managed-package data model.',
-      'Develop REST API integrations with Named Credentials and Platform Events, and automate processes with Flows. Integrated Salesforce with SAP (via SAP PI), Microsoft Dynamics 365, Tally and FTP servers.',
+      'Develop REST API integrations with Named Credentials and Platform Events, and automate processes with Flows.',
+      'Integrate Salesforce with SAP (via SAP PI), Microsoft Dynamics 365, Tally and FTP servers.',
       'Run data migrations with Data Loader, Bulk API and custom scripts; build retry handling into Apex batch jobs so records that fail on row-lock contention are re-queued and reprocessed instead of dropped.',
-      'Bulkify Apex and move CPU-heavy processing into Queueable and future methods and scheduled-path Flows to stay within governor limits.',
+      'Bulkify Apex and move CPU-intensive processing into Queueable and future methods, using scheduled-path Flows to split work across transactions within governor limits.',
       'Lead UAT cycles and production releases, resolve post-release defects and handle on-call support for critical incidents.',
     ],
     stack: ['Apex', 'LWC', 'Aura', 'Visualforce', 'Flows', 'Experience Cloud', 'Platform Events', 'Bulk API', 'SFDX', 'Git'],
@@ -154,7 +155,7 @@ export const skills = [
   },
   {
     group: 'Integrations',
-    items: ['REST API integrations', 'Custom Apex REST endpoints', 'Platform Events', 'Named Credentials', 'Tooling API', 'JSON payloads', 'FTP & CSV file integration', 'Postman'],
+    items: ['REST APIs', 'Apex REST endpoints', 'Platform Events', 'Named Credentials', 'Tooling API', 'JSON payloads', 'FTP & CSV file integration', 'Postman'],
   },
   {
     group: 'Security & access',
