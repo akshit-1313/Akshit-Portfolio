@@ -21,7 +21,7 @@ const verdicts = [
   <div class="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden="true"></div>
 
   <div
-    class="container-page grid grid-cols-1 items-center gap-12 pb-20 pt-14 sm:pt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:pb-28 lg:pt-24"
+    class="container-page grid grid-cols-1 items-center gap-12 pb-16 pt-14 sm:pt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:pb-20 lg:pt-24"
   >
     <div>
       <div class="flex items-center gap-4">
@@ -93,11 +93,13 @@ const verdicts = [
       <div class="mt-5 rounded-xl border border-line bg-surface-2 px-4 py-3">
         <div class="flex items-center justify-between gap-3 font-mono text-[0.68rem] uppercase tracking-wider text-muted">
           <span>Callout failed</span>
-          <span>SAP_PI_Orders</span>
+          <span class="code-cycle text-right" aria-hidden="true">
+            <span>ERP_Orders</span><span>Payment_API</span><span>Inventory_Sync</span>
+          </span>
         </div>
         <p class="sr-only">
-          Examples: HTTP 503 Service Unavailable is RETRYABLE, HTTP 404 Not Found is TERMINAL, HTTP 422 Unprocessable
-          Content is POISON.
+          Examples from any integration: HTTP 503 Service Unavailable is RETRYABLE, HTTP 404 Not Found is TERMINAL,
+          HTTP 422 Unprocessable Content is POISON.
         </p>
         <div class="code-cycle mt-2 font-mono text-[0.8rem] text-ink" aria-hidden="true">
           <span><b class="font-semibold text-retry">HTTP 503</b> Service Unavailable</span>

@@ -10,7 +10,7 @@ export const person = {
   github: 'https://github.com/akshit-1313',
   linkedin: 'https://www.linkedin.com/in/13akshit/',
   // Paste the public Trailhead profile URL here to show it on the site; leave empty to hide it.
-  trailhead: '',
+  trailhead: 'https://www.salesforce.com/trailblazer/akkiji',
   cv: 'Akshit-Gupta-Salesforce-Developer-CV.pdf',
 };
 
