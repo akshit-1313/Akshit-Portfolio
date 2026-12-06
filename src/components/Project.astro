@@ -1,0 +1,117 @@
+---
+import { Code } from 'astro:components';
+import Icon from './Icon.astro';
+import { project } from '../data/site';
+
+const tone: Record<string, { pill: string; bar: string }> = {
+  retry: { pill: 'bg-retry-soft text-retry', bar: 'bg-retry' },
+  terminal: { pill: 'bg-terminal-soft text-terminal', bar: 'bg-terminal' },
+  poison: { pill: 'bg-poison-soft text-poison', bar: 'bg-poison' },
+};
+---
+
+<section id="project" class="border-t border-line py-20 sm:py-28" aria-labelledby="project-title">
+  <div class="container-page">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div class="max-w-3xl">
+        <p class="eyebrow">Featured project · Open source</p>
+        <h2 id="project-title" class="section-title mt-3 font-mono !tracking-[-0.03em]">{project.name}</h2>
+        <p class="mt-4 text-xl font-medium leading-snug text-ink text-balance">{project.tagline}</p>
+        <p class="mt-4 text-base leading-relaxed text-ink-2 text-pretty sm:text-lg">{project.summary}</p>
+        <ul class="mt-6 flex flex-wrap gap-2" aria-label="Project status">
+          <li class="chip">
+            <span class="size-1.5 rounded-full bg-ok" aria-hidden="true"></span>
+            {project.badges[0]}
+          </li>
+          {project.badges.slice(1).map((b) => <li class="chip">{b}</li>)}
+        </ul>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:flex-col lg:items-stretch">
+        <a href={project.repo} class="btn btn-primary" rel="noopener" target="_blank">
+          <Icon name="github" size={17} />
+          View on GitHub
+        </a>
+        <a href={project.article} class="btn btn-ghost" rel="noopener" target="_blank">
+          <Icon name="book-open" size={17} />
+          Read the write-up
+        </a>
+        <a href={project.install} class="btn btn-ghost" rel="noopener" target="_blank">
+          <Icon name="package" size={17} />
+          Install the package
+        </a>
+      </div>
+    </div>
+
+    <!-- The three verdicts -->
+    <ol class="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3" aria-label="The three verdicts">
+      {
+        project.verdicts.map((v) => (
+          <li class="card relative overflow-hidden p-6">
+            <span class:list={['absolute inset-x-0 top-0 h-1', tone[v.tone].bar]} aria-hidden="true" />
+            <span class:list={['inline-block rounded-md px-2 py-1 font-mono text-xs font-semibold tracking-wide', tone[v.tone].pill]}>
+              {v.key}
+            </span>
+            <p class="mt-4 text-[0.97rem] leading-relaxed text-ink">{v.meaning}</p>
+            <p class="mt-3 font-mono text-xs leading-relaxed text-muted">{v.examples}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+      <!-- Code sample -->
+      <figure class="overflow-hidden rounded-2xl border border-line bg-code-bg">
+        <figcaption class="flex items-center justify-between border-b border-white/10 px-5 py-3">
+          <span class="font-mono text-xs text-code-ink/70">SapOrderHandler.cls</span>
+          <span class="font-mono text-xs text-code-ink/70">from the README</span>
+        </figcaption>
+        <div class="code-scroll overflow-x-auto px-5 py-4 text-[0.8rem] leading-relaxed">
+          <Code code={project.code} lang="apex" theme="github-dark-default" />
+        </div>
+      </figure>
+
+      <!-- Engineering -->
+      <div class="card flex flex-col p-6">
+        <div class="flex items-center gap-2 text-ink">
+          <Icon name="shield-check" size={18} class="text-ok" />
+          <h3 class="font-semibold">Built to be trusted</h3>
+        </div>
+        <p class="mt-3 text-[0.95rem] leading-relaxed text-ink-2">{project.ci}</p>
+        <dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+          {
+            project.stats.map((s) => (
+              <div class="flex flex-col bg-surface p-4">
+                <dt class="order-2 mt-1 text-[0.8rem] leading-snug text-muted">{s.label}</dt>
+                <dd class="order-1 text-2xl font-semibold tracking-tight text-ink">{s.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a href={project.adrs} class="link mt-auto inline-flex items-center gap-1 pt-6 text-sm" rel="noopener" target="_blank">
+          Read the design decisions
+          <Icon name="arrow-up-right" size={14} />
+        </a>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <ul class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        project.features.map((f) => (
+          <li class="card p-6">
+            <h3 class="font-semibold text-ink">{f.title}</h3>
+            <p class="mt-2 text-[0.93rem] leading-relaxed text-ink-2">{f.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .code-scroll :global(pre) {
+    background: transparent !important;
+    margin: 0;
+    font-family: var(--font-mono);
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import { skills } from '../data/site';
+---
+
+<section id="skills" class="border-t border-line py-20 sm:py-28" aria-labelledby="skills-title">
+  <div class="container-page grid grid-cols-1 gap-10 lg:grid-cols-[17rem_1fr] lg:gap-16">
+    <div>
+      <p class="eyebrow">Skills</p>
+      <h2 id="skills-title" class="section-title mt-3">Toolkit</h2>
+    </div>
+
+    <div class="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2">
+      {
+        skills.map((s) => (
+          <div>
+            <h3 class="border-b border-line pb-3 text-sm font-semibold text-ink">{s.group}</h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {s.items.map((i) => (
+                <li class="chip">{i}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

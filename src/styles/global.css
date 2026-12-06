@@ -1,0 +1,315 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Arial scaled to Inter's metrics, so text keeps its size while the web font loads (no layout shift). */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Colour tokens. Light is the default; [data-theme='dark'] on <html> switches them. */
+:root {
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --surface-2: #f3f4f2;
+  --ink: #15171a;
+  --ink-2: #3d434c;
+  --muted: #5e6672;
+  --line: #e3e5e1;
+  --line-strong: #cfd3cd;
+  --accent: #1f4fd8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8eefc;
+
+  --retry: #9a5b00;
+  --retry-soft: #fdf1dc;
+  --terminal: #b4311f;
+  --terminal-soft: #fbe7e3;
+  --poison: #6d3fc0;
+  --poison-soft: #efe8fb;
+  --ok: #157046;
+  --ok-soft: #e1f3e9;
+
+  --code-bg: #10131a;
+  --code-ink: #d6dbe4;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0b0d10;
+  --surface: #12151a;
+  --surface-2: #171b21;
+  --ink: #eceef1;
+  --ink-2: #c3c8d0;
+  --muted: #959dab;
+  --line: #232831;
+  --line-strong: #323946;
+  --accent: #7aa2ff;
+  --accent-ink: #0b0d10;
+  --accent-soft: #17213a;
+
+  --retry: #f0b54a;
+  --retry-soft: #2a2112;
+  --terminal: #ff8a76;
+  --terminal-soft: #2c1714;
+  --poison: #b896ff;
+  --poison-soft: #211a33;
+  --ok: #5fd39a;
+  --ok-soft: #12261c;
+
+  --code-bg: #0e1116;
+  --code-ink: #d6dbe4;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-retry: var(--retry);
+  --color-retry-soft: var(--retry-soft);
+  --color-terminal: var(--terminal);
+  --color-terminal-soft: var(--terminal-soft);
+  --color-poison: var(--poison);
+  --color-poison-soft: var(--poison-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-code-bg: var(--code-bg);
+  --color-code-ink: var(--code-ink);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .section-title {
+    font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 650;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding-inline: 1.15rem;
+    border-radius: 0.75rem;
+    font-weight: 560;
+    font-size: 0.9375rem;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease,
+      transform 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .btn-ghost {
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    background: var(--surface);
+  }
+  .btn-ghost:hover {
+    border-color: var(--ink);
+  }
+  .link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 0.15s ease;
+  }
+  .link:hover {
+    text-decoration-color: var(--accent);
+  }
+}
+
+/* Subtle dotted grid behind the hero. */
+.bg-grid {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, #000 30%, transparent 75%);
+}
+
+/* Hero diagram: one failure travels through the classifier, then the verdicts light up in turn. */
+@keyframes travel {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  15%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(46px);
+    opacity: 0;
+  }
+}
+@keyframes verdict {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  8%,
+  26% {
+    box-shadow: 0 0 0 3px var(--glow);
+  }
+  34% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.packet {
+  animation: travel 2.4s cubic-bezier(0.55, 0, 0.45, 1) infinite;
+}
+.verdict-pulse {
+  animation: verdict 7.2s ease-in-out infinite;
+}
+.verdict-pulse:nth-child(2) {
+  animation-delay: 2.4s;
+}
+.verdict-pulse:nth-child(3) {
+  animation-delay: 4.8s;
+}
+
+/* The example status code changes in step with the verdict that lights up. */
+@keyframes cycle {
+  0%,
+  31% {
+    opacity: 1;
+  }
+  34%,
+  100% {
+    opacity: 0;
+  }
+}
+.code-cycle {
+  display: grid;
+}
+.code-cycle > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  animation: cycle 7.2s linear infinite;
+}
+.code-cycle > span:nth-child(2) {
+  animation-delay: 2.4s;
+}
+.code-cycle > span:nth-child(3) {
+  animation-delay: 4.8s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .packet {
+    display: none;
+  }
+  .code-cycle > span,
+  .verdict-pulse {
+    animation: none !important;
+  }
+  .code-cycle > span:first-child {
+    opacity: 1;
+  }
+}

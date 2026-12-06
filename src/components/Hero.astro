@@ -1,0 +1,115 @@
+---
+import Icon from './Icon.astro';
+import { hero, person, project } from '../data/site';
+import { withBase } from '../lib/url';
+
+const verdictStyle: Record<string, { box: string; glow: string; action: string }> = {
+  retry: { box: 'border-retry/40 bg-retry-soft text-retry', glow: 'var(--retry-soft)', action: 'retry with backoff' },
+  terminal: { box: 'border-terminal/40 bg-terminal-soft text-terminal', glow: 'var(--terminal-soft)', action: 'a person fixes it' },
+  poison: { box: 'border-poison/40 bg-poison-soft text-poison', glow: 'var(--poison-soft)', action: 'quarantine' },
+};
+---
+
+<section id="top" class="relative overflow-hidden">
+  <div class="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden="true"></div>
+
+  <div class="container-page grid grid-cols-1 items-center gap-12 pb-20 pt-14 sm:pt-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:pb-28 lg:pt-24">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm text-ink-2">
+        <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+        {person.role} · {person.location}
+      </p>
+
+      <h1 class="mt-6 text-[2.6rem] font-[680] leading-[1.02] tracking-[-0.035em] text-ink text-balance sm:text-6xl lg:text-[4.1rem]">
+        {hero.headline}
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-2 text-pretty">
+        <span class="sr-only">{person.name}. </span>{hero.lead}
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#project" class="btn btn-primary">
+          See apex-resilience
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a href={withBase(person.cv)} download class="btn btn-ghost">
+          <Icon name="download" size={16} />
+          Download CV
+        </a>
+      </div>
+
+      <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6">
+        {
+          hero.facts.map((f) => (
+            <div class="flex flex-col">
+              <dt class="order-2 mt-1 text-[0.8125rem] leading-snug text-muted">{f.label}</dt>
+              <dd class="order-1 text-2xl font-semibold tracking-tight text-ink">{f.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <!-- Diagram of apex-resilience's core idea: classification comes before retry. -->
+    <figure class="card relative mx-auto w-full max-w-md p-5 shadow-[0_1px_0_0_var(--line),0_30px_60px_-30px_rgb(0_0_0/0.25)] sm:p-6">
+      <div class="flex items-center justify-between">
+        <div class="flex gap-1.5" aria-hidden="true">
+          <span class="size-2.5 rounded-full bg-line-strong"></span>
+          <span class="size-2.5 rounded-full bg-line-strong"></span>
+          <span class="size-2.5 rounded-full bg-line-strong"></span>
+        </div>
+        <span class="font-mono text-xs text-muted">{project.name}</span>
+      </div>
+
+      <div class="mt-5 rounded-xl border border-line bg-surface-2 px-4 py-3">
+        <div class="flex items-center justify-between gap-3 font-mono text-[0.68rem] uppercase tracking-wider text-muted">
+          <span>Callout failed</span>
+          <span>SAP_PI_Orders</span>
+        </div>
+        <p class="sr-only">
+          Examples: HTTP 503 Service Unavailable is RETRYABLE, HTTP 404 Not Found is TERMINAL, HTTP 422 Unprocessable
+          Content is POISON.
+        </p>
+        <div class="code-cycle mt-2 font-mono text-[0.8rem] text-ink" aria-hidden="true">
+          <span><b class="font-semibold text-retry">HTTP 503</b> Service Unavailable</span>
+          <span><b class="font-semibold text-terminal">HTTP 404</b> Not Found</span>
+          <span><b class="font-semibold text-poison">HTTP 422</b> Unprocessable Content</span>
+        </div>
+      </div>
+
+      <div class="relative mx-auto h-14 w-px bg-line-strong" aria-hidden="true">
+        <span class="packet absolute -left-[3px] top-0 size-[7px] rounded-full bg-accent"></span>
+      </div>
+
+      <div class="rounded-xl bg-ink px-4 py-3 text-center font-mono text-sm text-bg">
+        classify<span class="opacity-60">(failure)</span>
+      </div>
+
+      <div class="relative mx-auto h-6 w-[calc(66.666%+0.5rem)] border-x border-t border-line-strong" aria-hidden="true">
+        <span class="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-line-strong"></span>
+      </div>
+
+      <ul class="grid grid-cols-3 gap-2">
+        {
+          project.verdicts.map((v) => {
+            const s = verdictStyle[v.tone];
+            return (
+              <li
+                class:list={['verdict-pulse rounded-xl border px-2 py-3 text-center', s.box]}
+                style={`--glow: ${s.glow}`}
+              >
+                <span class="block font-mono text-[0.7rem] font-semibold tracking-wide">{v.key}</span>
+                <span class="mt-1 block text-[0.72rem] leading-tight text-ink-2">{s.action}</span>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <figcaption class="mt-5 text-center text-[0.8125rem] text-muted">
+        Classification comes before retry.
+      </figcaption>
+    </figure>
+  </div>
+</section>

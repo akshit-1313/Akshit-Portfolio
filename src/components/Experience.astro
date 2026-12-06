@@ -1,0 +1,48 @@
+---
+import Icon from './Icon.astro';
+import { experience } from '../data/site';
+---
+
+<section id="experience" class="border-t border-line py-20 sm:py-28" aria-labelledby="experience-title">
+  <div class="container-page grid grid-cols-1 gap-10 lg:grid-cols-[17rem_1fr] lg:gap-16">
+    <div>
+      <p class="eyebrow">Experience</p>
+      <h2 id="experience-title" class="section-title mt-3">Where I work</h2>
+    </div>
+
+    <ol class="space-y-6">
+      {
+        experience.map((job) => (
+          <li class="card p-6 sm:p-8">
+            <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+              <div>
+                <h3 class="text-xl font-semibold tracking-tight text-ink">{job.role}</h3>
+                <p class="mt-1 text-ink-2">{job.company}</p>
+              </div>
+              <div class="text-sm text-muted sm:text-right">
+                <p class="font-medium text-ink-2">{job.period}</p>
+                <p class="mt-1 inline-flex items-center gap-1">
+                  <Icon name="map-pin" size={14} />
+                  {job.location}
+                </p>
+              </div>
+            </div>
+            <ul class="mt-6 space-y-3">
+              {job.points.map((p) => (
+                <li class="relative pl-5 leading-relaxed text-ink-2">
+                  <span class="absolute left-0 top-[0.7em] size-1.5 rounded-full bg-line-strong" aria-hidden="true" />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <ul class="mt-6 flex flex-wrap gap-2 border-t border-line pt-6" aria-label="Technologies">
+              {job.stack.map((t) => (
+                <li class="chip">{t}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

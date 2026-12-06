@@ -1,3 +1,4 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+
+Sitemap: https://akshit-1313.github.io/Akshit-Portfolio/sitemap-index.xml

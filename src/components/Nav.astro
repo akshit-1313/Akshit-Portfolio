@@ -1,0 +1,158 @@
+---
+import Icon from './Icon.astro';
+import { person } from '../data/site';
+import { withBase } from '../lib/url';
+
+const links = [
+  { href: '#project', label: 'Project' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#credentials', label: 'Credentials' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 border-b border-transparent bg-bg/80 backdrop-blur-md transition-colors data-[scrolled=true]:border-line"
+>
+  <nav class="container-page flex h-16 items-center justify-between gap-4" aria-label="Main">
+    <a href="#top" class="group flex items-center gap-2.5 font-semibold tracking-tight text-ink">
+      <span
+        class="grid size-8 place-items-center rounded-lg bg-ink font-mono text-[0.8rem] font-bold text-bg transition-colors group-hover:bg-accent group-hover:text-accent-ink"
+        aria-hidden="true">AG</span
+      >
+      <span>{person.name}</span>
+    </a>
+
+    <ul class="hidden items-center gap-1 md:flex">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              data-nav-link
+              class="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:text-ink aria-[current=true]:text-ink"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        id="theme-toggle"
+        class="grid size-10 place-items-center rounded-lg text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+        aria-label="Switch to dark theme"
+      >
+        <Icon name="moon" class="block dark:hidden" />
+        <Icon name="sun" class="hidden dark:block" />
+      </button>
+      <a
+        href={withBase(person.cv)}
+        download
+        class="btn btn-ghost hidden !h-9 !px-3.5 text-sm sm:inline-flex"
+        aria-label="Download CV (PDF)"
+      >
+        <Icon name="download" size={16} />
+        CV
+      </a>
+      <button
+        type="button"
+        id="menu-toggle"
+        class="grid size-10 place-items-center rounded-lg text-ink hover:bg-surface-2 md:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+      >
+        <Icon name="menu" class="menu-open" />
+        <Icon name="x" class="menu-close hidden" />
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-line bg-bg md:hidden">
+    <ul class="container-page flex flex-col py-2">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} class="block rounded-lg py-3 text-base text-ink-2 hover:text-ink">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pb-2 pt-1">
+        <a href={withBase(person.cv)} download class="btn btn-primary w-full">
+          <Icon name="download" size={16} />
+          Download CV
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const header = document.getElementById('site-header')!;
+  const themeBtn = document.getElementById('theme-toggle')!;
+  const menuBtn = document.getElementById('menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+
+  // Theme
+  const syncThemeLabel = () => {
+    const dark = root.dataset.theme === 'dark';
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+  syncThemeLabel();
+  themeBtn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+    syncThemeLabel();
+  });
+
+  // Border under the header once the page scrolls
+  const onScroll = () => (header.dataset.scrolled = String(window.scrollY > 8));
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu
+  const setMenu = (open: boolean) => {
+    menu.classList.toggle('hidden', !open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuBtn.querySelector('.menu-open')!.classList.toggle('hidden', open);
+    menuBtn.querySelector('.menu-close')!.classList.toggle('hidden', !open);
+  };
+  menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuBtn.focus();
+    }
+  });
+  window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => e.matches && setMenu(false));
+
+  // Highlight the section in view
+  const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+  const sections = navLinks
+    .map((a) => document.querySelector<HTMLElement>(a.hash))
+    .filter((s): s is HTMLElement => s !== null);
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        navLinks.forEach((a) => a.setAttribute('aria-current', String(a.hash === `#${entry.target.id}`)));
+      }
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  sections.forEach((s) => observer.observe(s));
+</script>
