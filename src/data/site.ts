@@ -122,6 +122,19 @@ export const projects: Project[] = [
       { value: '10', label: 'architecture decision records' },
     ],
     note: 'Every pull request runs Prettier and Salesforce Code Analyzer, then deploys to a fresh scratch org and runs the Apex tests.',
+  },  {
+    name: 'access-explainer',
+    kind: 'Open source · Apex, LWC and Agentforce',
+    tagline: 'Why can (or can’t) this user see this record?',
+    summary:
+      'Explains every reason a user can or can’t read, edit or delete a record or field: ownership, org-wide defaults, the role hierarchy, sharing rules, queues, permission sets and field-level security. Salesforce’s own verdict is always the answer; gaps are reported, never guessed.',
+    status: ['v0.1.0 released', 'Unlocked package', 'MIT licence'],
+    tags: ['Apex', 'LWC', 'Agentforce action', 'Sharing model', 'Jest'],
+    links: [
+      { label: 'View on GitHub', href: 'https://github.com/akshit-1313/access-explainer', icon: 'github' },
+      { label: 'How it was verified', href: 'https://github.com/akshit-1313/access-explainer/blob/main/docs/demo.md', icon: 'book-open' },
+      { label: 'Install', href: 'https://github.com/akshit-1313/access-explainer#install', icon: 'package' },
+    ],
   },
 ];
 
