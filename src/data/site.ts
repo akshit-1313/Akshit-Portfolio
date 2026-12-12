@@ -39,9 +39,9 @@ export const hero = {
       proof: 'nightly sync errors ~1,800 → 0',
     },
     {
-      title: 'Data at scale',
+      title: 'Data migration',
       body: 'Migrations with Data Loader, Bulk API and custom scripts',
-      proof: '~5 million records backfilled',
+      proof: 'Bulk API',
     },
     {
       title: 'Security & access',
@@ -199,7 +199,7 @@ export const experience = [
       },
       {
         client: 'Consumer-electronics brand',
-        body: 'Delivered a major requirement during final implementation and go-live under strict timelines, and recovered a failed third-party integration by backfilling about 5 million historical records via Bulk API.',
+        body: 'Delivered a major business requirement during final implementation and go-live under strict timelines.',
       },
       {
         client: 'Electric-vehicle maker',
