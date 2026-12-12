@@ -14,9 +14,8 @@ const profiles = [
 
 <section id="contact" class="border-t border-line py-16 sm:py-20" aria-labelledby="contact-title">
   <div class="container-page">
-    <div class="card relative overflow-hidden px-6 py-12 sm:px-12 sm:py-16">
-      <div class="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
-      <div class="relative grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+    <div>
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-start">
         <div>
           <p class="eyebrow">Contact</p>
           <h2 id="contact-title" class="section-title mt-3">Get in touch</h2>
@@ -37,7 +36,7 @@ const profiles = [
           <p id="copy-status" class="sr-only" aria-live="polite"></p>
         </div>
 
-        <ul class="grid grid-cols-1 gap-3">
+        <ul class="divide-y divide-line border-y border-line">
           {
             profiles.map((p) => (
               <li>
@@ -45,13 +44,13 @@ const profiles = [
                   href={p.href}
                   rel="noopener me"
                   target="_blank"
-                  class="group flex items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-ink"
+                  class="group flex items-center gap-4 py-4"
                 >
-                  <span class="grid size-10 place-items-center rounded-lg bg-surface-2 text-ink">
+                  <span class="text-muted transition-colors group-hover:text-ink">
                     <Icon name={p.icon} size={19} />
                   </span>
                   <span class="flex-1">
-                    <span class="block font-medium text-ink">{p.label}</span>
+                    <span class="block font-medium text-ink group-hover:underline">{p.label}</span>
                     <span class="block text-sm text-muted">{p.detail}</span>
                   </span>
                   <Icon name="arrow-up-right" size={16} class="text-muted transition-colors group-hover:text-ink" />
@@ -63,13 +62,13 @@ const profiles = [
             <a
               href={withBase(person.cv)}
               download
-              class="group flex items-center gap-4 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-ink"
+              class="group flex items-center gap-4 py-4"
             >
-              <span class="grid size-10 place-items-center rounded-lg bg-surface-2 text-ink">
+              <span class="text-muted transition-colors group-hover:text-ink">
                 <Icon name="file-text" size={19} />
               </span>
               <span class="flex-1">
-                <span class="block font-medium text-ink">CV</span>
+                <span class="block font-medium text-ink group-hover:underline">CV</span>
                 <span class="block text-sm text-muted">Download PDF</span>
               </span>
               <Icon name="download" size={16} class="text-muted transition-colors group-hover:text-ink" />

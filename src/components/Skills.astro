@@ -9,19 +9,15 @@ import { skills } from '../data/site';
       <h2 id="skills-title" class="section-title mt-3">Toolkit</h2>
     </div>
 
-    <div class="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2">
+    <dl class="divide-y divide-line border-y border-line">
       {
         skills.map((s) => (
-          <div>
-            <h3 class="border-b border-line pb-3 text-sm font-semibold text-ink">{s.group}</h3>
-            <ul class="mt-4 flex flex-wrap gap-2">
-              {s.items.map((i) => (
-                <li class="chip">{i}</li>
-              ))}
-            </ul>
+          <div class="grid grid-cols-1 gap-x-8 gap-y-2 py-5 sm:grid-cols-[12rem_1fr]">
+            <dt class="text-sm font-semibold text-ink">{s.group}</dt>
+            <dd class="leading-relaxed text-ink-2">{s.items.join(' · ')}</dd>
           </div>
         ))
       }
-    </div>
+    </dl>
   </div>
 </section>
