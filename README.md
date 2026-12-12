@@ -8,7 +8,7 @@ A single static page built with [Astro](https://astro.build) and [Tailwind CSS](
 
 Everything shown on the site lives in [`src/data/site.ts`](src/data/site.ts): headline, projects, experience, skills, credentials and links.
 
-- **Add a project:** add an object to the `projects` list. `featured: true` gives it the large card at the top; every other project appears as a card in the grid below.
+- **Add a project:** add an object to the `projects` list. The first two appear side by side as equal panels; any further projects appear as smaller cards below them.
 - **Photo:** put a square headshot at `src/assets/photo.jpg` (or `.png` / `.webp`). It is resized and converted to WebP at build time; delete the file to hide it.
 - **CV:** overwrite `public/Akshit-Gupta-Salesforce-Developer-CV.pdf` with a file of the same name.
 - **Trailhead:** set `person.trailhead` to the profile URL to show the link.

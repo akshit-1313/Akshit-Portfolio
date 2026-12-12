@@ -8,12 +8,6 @@ import { hero, person } from '../data/site';
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photo.{jpg,jpeg,png,webp}', { eager: true });
 const photo = Object.values(photos)[0]?.default;
 
-// The diagram cycles through three example failures; each one travels to its verdict.
-const verdicts = [
-  { key: 'RETRYABLE', action: 'retry with backoff', box: 'border-retry/40 bg-retry-soft text-retry', glow: 'var(--retry)' },
-  { key: 'TERMINAL', action: 'a person fixes it', box: 'border-terminal/40 bg-terminal-soft text-terminal', glow: 'var(--terminal)' },
-  { key: 'POISON', action: 'quarantine', box: 'border-poison/40 bg-poison-soft text-poison', glow: 'var(--poison)' },
-];
 ---
 
 <section id="top" class="relative overflow-hidden">
@@ -64,7 +58,7 @@ const verdicts = [
         </a>
       </div>
 
-      <dl class="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-line pt-6">
+      <dl class="mt-12 grid max-w-xl grid-cols-2 gap-4 border-t border-line pt-6 sm:grid-cols-4">
         {
           hero.facts.map((f) => (
             <div class="flex flex-col">
@@ -76,7 +70,7 @@ const verdicts = [
       </dl>
     </div>
 
-    <!-- How a failing integration call is handled: classification comes before retry. -->
+    <!-- The areas of work, each with something that shows it. -->
     <figure
       class="card relative mx-auto w-full max-w-md p-5 shadow-[0_1px_0_0_var(--line),0_30px_60px_-30px_rgb(0_0_0/0.25)] sm:p-6"
     >
@@ -86,56 +80,22 @@ const verdicts = [
           <span class="size-2.5 rounded-full bg-line-strong"></span>
           <span class="size-2.5 rounded-full bg-line-strong"></span>
         </div>
-        <span class="font-mono text-xs text-muted">integration-failures.log</span>
+        <span class="font-mono text-xs text-muted">what-i-build.md</span>
       </div>
-
-      <div class="mt-5 rounded-xl border border-line bg-surface-2 px-4 py-3">
-        <div class="flex items-center justify-between gap-3 font-mono text-[0.68rem] uppercase tracking-wider text-muted">
-          <span>Callout failed</span>
-          <span class="code-cycle text-right" aria-hidden="true">
-            <span>ERP_Orders</span><span>Payment_API</span><span>Inventory_Sync</span>
-          </span>
-        </div>
-        <p class="sr-only">
-          Examples from any integration: HTTP 503 Service Unavailable is RETRYABLE, HTTP 404 Not Found is TERMINAL,
-          HTTP 422 Unprocessable Content is POISON.
-        </p>
-        <div class="code-cycle mt-2 font-mono text-[0.8rem] text-ink" aria-hidden="true">
-          <span><b class="font-semibold text-retry">HTTP 503</b> Service Unavailable</span>
-          <span><b class="font-semibold text-terminal">HTTP 404</b> Not Found</span>
-          <span><b class="font-semibold text-poison">HTTP 422</b> Unprocessable Content</span>
-        </div>
-      </div>
-
-      <!-- Stem: input to classifier -->
-      <div class="relative mx-auto h-14 w-px bg-line-strong" aria-hidden="true">
-        <span class="dot dot-in"></span>
-      </div>
-
-      <div class="classify rounded-xl bg-ink px-4 py-3 text-center font-mono text-sm text-bg">
-        classify<span class="opacity-60">(failure)</span>
-      </div>
-
-      <!-- Branches: classifier to each verdict. Left, middle and right line up with the three columns below. -->
-      <div class="branch relative mx-auto mt-3 h-6 border-x border-t border-line-strong" aria-hidden="true">
-        <span class="absolute left-1/2 -top-3 h-[calc(100%+0.75rem)] w-px -translate-x-1/2 bg-line-strong"></span>
-        <span class="dot dot-b0"></span>
-        <span class="dot dot-b1"></span>
-        <span class="dot dot-b2"></span>
-      </div>
-
-      <ul class="grid grid-cols-3 gap-2">
+      <ul class="mt-5 divide-y divide-line">
         {
-          verdicts.map((v) => (
-            <li class:list={['verdict rounded-xl border px-2 py-3 text-center', v.box]} style={`--glow: ${v.glow}`}>
-              <span class="block font-mono text-[0.7rem] font-semibold tracking-wide">{v.key}</span>
-              <span class="mt-1 block text-[0.72rem] leading-tight text-ink-2">{v.action}</span>
+          hero.areas.map((a) => (
+            <li class="py-3 first:pt-0 last:pb-0">
+              <p class="flex items-baseline justify-between gap-3">
+                <span class="font-semibold text-ink">{a.title}</span>
+                <span class="shrink-0 rounded-md bg-accent-soft px-2 py-0.5 font-mono text-[0.7rem] text-accent">{a.proof}</span>
+              </p>
+              <p class="mt-1 text-[0.85rem] leading-snug text-ink-2">{a.body}</p>
             </li>
           ))
         }
       </ul>
-
-      <figcaption class="mt-5 text-center text-[0.8125rem] text-muted">Classification comes before retry.</figcaption>
+      <figcaption class="mt-5 text-center text-[0.8125rem] text-muted">Client delivery and open source, side by side.</figcaption>
     </figure>
   </div>
 </section>

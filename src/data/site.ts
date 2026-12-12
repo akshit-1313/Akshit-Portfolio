@@ -1,5 +1,6 @@
 // All site content lives here. Edit this file to update the site.
-// Facts come from Akshit's CV and the apex-resilience repository; keep them in step.
+// Facts come from Akshit's CV and the apex-resilience and access-explainer repositories; keep them in step.
+// The site is public: client results are described by industry, never by client name.
 
 export const person = {
   name: 'Akshit Gupta',
@@ -17,38 +18,67 @@ export const person = {
 export const site = {
   title: 'Akshit Gupta · Salesforce Developer',
   description:
-    'Akshit Gupta is a Salesforce Developer in Mohali, India, building integrations between Salesforce and external systems with Apex, REST endpoints, batch processing, LWC and Flows. Author of apex-resilience, an open-source Apex library.',
+    'Akshit Gupta is a Salesforce Developer in Mohali, India: integrations with SAP, Microsoft Dynamics 365, Tally and FTP systems, and development with Apex, LWC, Flows and Experience Cloud. Author of two open-source Salesforce packages, apex-resilience and access-explainer.',
   repo: 'https://github.com/akshit-1313/Akshit-Portfolio',
 };
 
 export const hero = {
-  headline: 'Salesforce integrations that fail gracefully.',
-  lead: 'I’m a Salesforce Developer with 2+ years of end-to-end delivery. I build integrations between Salesforce and external systems with custom Apex REST endpoints and batch processing, and develop with LWC, Aura, Visualforce, Flows and Experience Cloud.',
+  headline: 'Salesforce development that holds up in production.',
+  lead: 'I’m a Salesforce Developer with 2+ years of end-to-end delivery for automotive, electric-vehicle, manufacturing and consumer-goods clients. I connect Salesforce to SAP, Dynamics 365, Tally and FTP systems, build with Apex, LWC, Flows and Experience Cloud, and carry the work through data migration, UAT and release.',
   facts: [
     { value: '2+ yrs', label: 'Salesforce development' },
-    { value: 'PD I', label: 'Salesforce Platform Developer I' },
+    { value: '5', label: 'client engagements delivered' },
     { value: '4', label: 'external systems integrated' },
+    { value: 'PD I', label: 'Salesforce Platform Developer I' },
+  ],
+  // The card beside the headline: one line per area of work, each with something that shows it.
+  areas: [
+    {
+      title: 'Integrations',
+      body: 'Apex REST endpoints and batch jobs for SAP, Dynamics 365, Tally and FTP',
+      proof: 'nightly sync errors ~1,800 → 0',
+    },
+    {
+      title: 'Data at scale',
+      body: 'Migrations with Data Loader, Bulk API and custom scripts',
+      proof: '~5 million records backfilled',
+    },
+    {
+      title: 'Security & access',
+      body: 'Sharing, permissions and field-level security, explained record by record',
+      proof: 'access-explainer',
+    },
+    {
+      title: 'Resilience',
+      body: 'Integration retries that classify a failure before acting on it',
+      proof: 'apex-resilience',
+    },
+    {
+      title: 'LWC & Agentforce',
+      body: 'Jest-tested components and an Apex action an agent can call',
+      proof: 'tested with a live agent',
+    },
   ],
 };
 
 // ---------------------------------------------------------------------------
-// Projects. Add a new object to the list to show another project.
-// `featured: true` gives a project the large card at the top (use it on one project);
-// every other project appears as a card in the grid below it.
+// Projects. Add a new object to the list to show another project. The first two appear side by
+// side as equal panels; any further projects appear as smaller cards below them.
 // Everything except name, kind, tagline, summary, tags and links is optional.
 // ---------------------------------------------------------------------------
 
 export type ProjectLink = { label: string; href: string; icon: 'github' | 'book-open' | 'package' | 'arrow-up-right' };
+export type Tone = 'ok' | 'retry' | 'terminal' | 'poison';
 export type Project = {
   name: string;
-  featured?: boolean;
   kind: string; // short label above the name, e.g. 'Open source · Apex library'
   tagline: string;
   summary: string;
   status?: string[]; // chips; the first one gets a green dot
   tags: string[];
   links: ProjectLink[];
-  ideas?: { key: string; tone: 'retry' | 'terminal' | 'poison'; meaning: string; examples: string }[];
+  ideasTitle?: string;
+  ideas?: { key: string; tone: Tone; meaning: string; examples: string }[];
   highlights?: { title: string; body: string }[];
   stats?: { value: string; label: string }[];
   note?: string;
@@ -57,50 +87,31 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: 'apex-resilience',
-    featured: true,
     kind: 'Open source · Apex library',
     tagline: 'Decide what to retry. Retry it safely. Park what will never succeed.',
     summary:
-      'An Apex library for Salesforce integrations that fail gracefully. Most retry frameworks assume a failure is worth retrying and only ask how many times. apex-resilience decides first: every failure gets one of three verdicts before anything is retried.',
+      'An Apex library for Salesforce integrations that fail gracefully. Most retry frameworks only ask how many times to retry; apex-resilience first decides whether a failure is worth retrying at all.',
     status: ['v0.1.0 released', 'Unlocked package', 'MIT licence'],
     tags: ['Apex', 'Queueable', 'Transaction Finalizers', 'Custom Metadata', 'GitHub Actions'],
     links: [
       { label: 'View on GitHub', href: 'https://github.com/akshit-1313/apex-resilience', icon: 'github' },
       { label: 'Read the write-up', href: 'https://github.com/akshit-1313/apex-resilience/blob/main/docs/article.md', icon: 'book-open' },
-      { label: 'Install the package', href: 'https://github.com/akshit-1313/apex-resilience#installing', icon: 'package' },
+      { label: 'Install', href: 'https://github.com/akshit-1313/apex-resilience#installing', icon: 'package' },
     ],
+    ideasTitle: 'Every failure gets a verdict before anything is retried',
     ideas: [
-      {
-        key: 'RETRYABLE',
-        tone: 'retry',
-        meaning: 'Transient. The same request can succeed later, so retry it with backoff.',
-        examples: 'Timeouts · 429 · most 5xx · UNABLE_TO_LOCK_ROW',
-      },
-      {
-        key: 'TERMINAL',
-        tone: 'terminal',
-        meaning: 'Something outside the message must be fixed first. A person fixes the cause, then replays.',
-        examples: '401 · 403 · 404 · 409 · missing master data',
-      },
-      {
-        key: 'POISON',
-        tone: 'poison',
-        meaning: 'Only a different message can succeed. Quarantine it instead of filling the queue.',
-        examples: 'Unparseable payload · 400 · 422 · repeated identical failures',
-      },
+      { key: 'RETRYABLE', tone: 'retry', meaning: 'Retry later, with backoff.', examples: 'Timeouts · 429 · most 5xx' },
+      { key: 'TERMINAL', tone: 'terminal', meaning: 'A person fixes the cause, then replays.', examples: '401 · 403 · 404 · 409' },
+      { key: 'POISON', tone: 'poison', meaning: 'Quarantine the message.', examples: '400 · 422 · unparseable' },
     ],
     highlights: [
       {
         title: 'Failure classifiers',
-        body: 'HTTP responses (status codes and SOAP faults), callout exceptions, DML errors and other Apex exceptions, behind one interface.',
+        body: 'HTTP responses and SOAP faults, callout exceptions, DML errors and other Apex exceptions, behind one interface.',
       },
       {
         title: 'Durable request ledger',
         body: 'Each request is a record, attempted by a Queueable with a Transaction Finalizer, with idempotency keys and dead-lettering.',
-      },
-      {
-        title: 'Backoff and a sweeper',
-        body: 'Exponential backoff with full jitter; a scheduled sweeper dispatches due work and recovers orphaned requests.',
       },
       {
         title: 'Circuit breaker and bulkheads',
@@ -108,11 +119,7 @@ export const projects: Project[] = [
       },
       {
         title: 'Row-lock retries for batch DML',
-        body: 'Partial DML that queues only the rows that failed on UNABLE_TO_LOCK_ROW and returns every other failure.',
-      },
-      {
-        title: 'Overrides without code',
-        body: 'Custom Metadata rules re-classify a failure for one integration, such as an ERP that reports a business error as a 500.',
+        body: 'Queues only the rows that failed on UNABLE_TO_LOCK_ROW and returns every other failure.',
       },
     ],
     stats: [
@@ -121,20 +128,52 @@ export const projects: Project[] = [
       { value: '90%', label: 'test coverage gate in CI' },
       { value: '10', label: 'architecture decision records' },
     ],
-    note: 'Every pull request runs Prettier and Salesforce Code Analyzer, then deploys to a fresh scratch org and runs the Apex tests.',
-  },  {
+    note: 'Every pull request runs Prettier and Salesforce Code Analyzer, then the Apex tests in a fresh scratch org.',
+  },
+  {
     name: 'access-explainer',
     kind: 'Open source · Apex, LWC and Agentforce',
     tagline: 'Why can (or can’t) this user see this record?',
     summary:
-      'Explains every reason a user can or can’t read, edit or delete a record or field: ownership, org-wide defaults, the role hierarchy, sharing rules, queues, permission sets and field-level security. Salesforce’s own verdict is always the answer; gaps are reported, never guessed.',
-    status: ['v0.1.0 released', 'Unlocked package', 'MIT licence'],
-    tags: ['Apex', 'LWC', 'Agentforce action', 'Sharing model', 'Jest'],
+      'Explains every reason a user can or can’t read, edit or delete a record or field, from ownership and the role hierarchy to sharing rules, permission sets and field-level security. Salesforce’s own verdict is always the answer; where the reasons don’t add up, it says so instead of guessing.',
+    status: ['v0.2.2 released', 'Unlocked package', 'MIT licence'],
+    tags: ['Apex', 'LWC', 'Jest', 'Agentforce action', 'Sharing model'],
     links: [
       { label: 'View on GitHub', href: 'https://github.com/akshit-1313/access-explainer', icon: 'github' },
       { label: 'How it was verified', href: 'https://github.com/akshit-1313/access-explainer/blob/main/docs/demo.md', icon: 'book-open' },
       { label: 'Install', href: 'https://github.com/akshit-1313/access-explainer#install', icon: 'package' },
     ],
+    ideasTitle: 'Its reasons are checked against Salesforce’s verdict',
+    ideas: [
+      { key: 'EXPLAINED', tone: 'ok', meaning: 'The reasons add up to Salesforce’s answer.', examples: 'owner · sharing rule · View All' },
+      { key: 'UNEXPLAINED GRANT', tone: 'retry', meaning: 'Allowed, but no reason found: it says so.', examples: 'e.g. a territory' },
+      { key: 'UNEXPLAINED DENIAL', tone: 'terminal', meaning: 'Denied despite the reasons: it shows them.', examples: 'e.g. a setting turned off' },
+    ],
+    highlights: [
+      {
+        title: 'Both layers of access',
+        body: 'Object permissions from profiles and permission sets, and record sharing from owners, roles, rules, queues, parent records and activities.',
+      },
+      {
+        title: 'Tested in client orgs',
+        body: 'Run in five client sandboxes over two rounds; every gap the comparison found became a scenario test, then a fix.',
+      },
+      {
+        title: 'An action for Agentforce',
+        body: 'An invocable Apex action answers in plain English, tested through a live agent in a Developer Edition.',
+      },
+      {
+        title: 'Safe to hand to support',
+        body: 'The analysis runs in system mode behind a custom permission and never shows record names the viewer can’t see.',
+      },
+    ],
+    stats: [
+      { value: '98.9%', label: 'of 1,638 user–record pairs explained in five client sandboxes (v0.2.1)' },
+      { value: '783/784', label: 'verdicts agree with Salesforce, every user in a Developer Edition' },
+      { value: '112', label: 'Apex tests, 96% coverage' },
+      { value: '16', label: 'architecture decision records' },
+    ],
+    note: 'Every pull request runs Prettier, Code Analyzer and Jest, then the Apex tests in a fresh scratch org.',
   },
 ];
 
@@ -145,13 +184,27 @@ export const experience = [
     period: 'Jan 2025 – Present',
     location: 'Mohali, India',
     points: [
-      'Own end-to-end delivery across client engagements spanning Sales, Purchase, Inventory and Service processes.',
+      'Own end-to-end delivery across five client engagements spanning Sales, Purchase, Inventory and Service processes.',
       'Build inbound Apex REST endpoints and batch processors that ingest nested JSON payloads from third-party systems and map them across related objects in a managed-package data model.',
       'Develop REST API integrations with Named Credentials and Platform Events, and automate processes with Flows.',
       'Integrate Salesforce with SAP (via SAP PI), Microsoft Dynamics 365, Tally and FTP servers.',
       'Run data migrations with Data Loader, Bulk API and custom scripts; build retry handling into Apex batch jobs so records that fail on row-lock contention are re-queued and reprocessed instead of dropped.',
       'Bulkify Apex and move CPU-intensive processing into Queueable and future methods, using scheduled-path Flows to split work across transactions within governor limits.',
       'Lead UAT cycles and production releases, resolve post-release defects and handle on-call support for critical incidents.',
+    ],
+    results: [
+      {
+        client: 'Paper manufacturer',
+        body: 'Rebuilt a silently failing nightly SAP master-data sync with external-ID upserts and per-row error logging, cutting nightly errors from about 1,800 to zero; automated re-triggering of failed SAP integrations, improving recovery efficiency by about 40%.',
+      },
+      {
+        client: 'Consumer-electronics brand',
+        body: 'Delivered a major requirement during final implementation and go-live under strict timelines, and recovered a failed third-party integration by backfilling about 5 million historical records via Bulk API.',
+      },
+      {
+        client: 'Electric-vehicle maker',
+        body: 'Built the Salesforce side of a promotional campaign, including an eligibility API that verifies a customer’s purchase from their mobile number before granting entry.',
+      },
     ],
     stack: ['Apex', 'LWC', 'Aura', 'Visualforce', 'Flows', 'Experience Cloud', 'Platform Events', 'Bulk API', 'SFDX', 'Git'],
   },
