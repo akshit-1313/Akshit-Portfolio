@@ -2,16 +2,23 @@
 
 Source of my personal site: **https://akshit-1313.github.io/Akshit-Portfolio/**
 
-A single static page built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com). No client-side framework, no tracking, light and dark themes.
+One static page built with [Astro](https://astro.build) on the
+[taste-skill](https://github.com/Leonxlnx/taste-skill) design kit, styled to the Vercel-inspired
+[`DESIGN.md`](DESIGN.md) from [awesome-design-md](https://github.com/voltagent/awesome-design-md): an ink and grey
+palette and Geist. No client-side framework, no tracking.
 
 ## Edit the content
 
-Everything shown on the site lives in [`src/data/site.ts`](src/data/site.ts): headline, projects, experience, skills, credentials and links.
+Everything shown lives in [`src/pages/index.astro`](src/pages/index.astro): the arrays at the top (services, steps,
+experience) and the sections below them. The kit's CSS and scripts are plain files in `public/assets`; don't edit
+them, override in the page's own `<style>` block instead.
 
-- **Add a project:** add an object to the `projects` list. The first two appear side by side as equal panels; any further projects appear as smaller cards below them.
-- **Photo:** put a square headshot at `src/assets/photo.jpg` (or `.png` / `.webp`). It is resized and converted to WebP at build time; delete the file to hide it.
+- **Images:** `public/img`, each at 2× its frame, with a smaller `-700` (or `-480`) copy for phones in `srcset`.
 - **CV:** overwrite `public/Akshit-Gupta-Salesforce-Developer-CV.pdf` with a file of the same name.
-- **Trailhead:** set `person.trailhead` to the profile URL to show the link.
+- **Design checks:** `PORTFOLIO_CHECK=1 npx astro build` builds `dist-check/` at the root, then
+  `node .claude/skills/design-taste-frontend/scripts/gate.mjs dist-check/index.html --root dist-check`
+  runs the kit's checks (layout at five widths, copy, contrast, tap sizes). Waivers and their reasons are in
+  `.taste-skill/waivers.json` (not committed).
 
 ## Run locally
 
@@ -26,19 +33,15 @@ npm run preview   # serve the built site
 
 ## Deploy
 
-Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and publishes `dist/` to the `gh-pages` branch that GitHub Pages serves.
-
-`npm run deploy` does the same from your machine.
+Pushing to `main` runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which builds the site and
+publishes `dist/` to the `gh-pages` branch that GitHub Pages serves.
 
 ## Structure
 
 ```
-src/
-  data/site.ts        all site content
-  components/         one file per section (Hero, Projects, Experience, ...)
-  assets/photo.*      optional headshot
-  layouts/Base.astro  <head>: SEO, Open Graph, JSON-LD, theme
-  styles/global.css   colour tokens (light and dark) and shared styles
-  pages/              index and 404
-public/               CV, favicons, Open Graph image, robots.txt
+src/pages/          index (the whole site) and 404
+public/assets/      the taste-skill kit: system.css, system.js, layout, motion, moments
+public/img/         screenshots of the work and the headshot
+public/             CV, favicons, share image, robots.txt
+DESIGN.md           the design system the page follows
 ```

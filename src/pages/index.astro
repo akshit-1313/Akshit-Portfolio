@@ -1,24 +1,306 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Projects from '../components/Projects.astro';
-import Experience from '../components/Experience.astro';
-import Skills from '../components/Skills.astro';
-import Credentials from '../components/Credentials.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+// One page, built on the taste-skill kit (public/assets, copied from .claude/skills/design-taste-frontend)
+// and the client's DESIGN.md (Vercel-inspired tokens, Geist). The plan is in .taste-skill/plan.md.
+// Facts come from Akshit's CV and the two public repositories; client results are named by industry only.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = (p: string) => `${base}/${p}`;
+
+const email = 'mailto:13akshitgupta@gmail.com?subject=Salesforce%20role';
+const cv = u('Akshit-Gupta-Salesforce-Developer-CV.pdf');
+const github = 'https://github.com/akshit-1313';
+const linkedin = 'https://www.linkedin.com/in/13akshit/';
+const trailhead = 'https://www.salesforce.com/trailblazer/akkiji';
+const year = 2026;
+
+const title = 'Akshit Gupta: Salesforce developer for integrations, in Mohali';
+const description =
+  'Salesforce developer with 2+ years of Apex REST endpoints, batch jobs and LWC, connecting Salesforce to SAP, Dynamics 365, Tally and FTP.';
+const site = 'https://akshit-1313.github.io/Akshit-Portfolio/';
+
+const services = [
+  { name: 'Integrations', line: 'Apex REST and batch jobs for SAP, Dynamics 365, Tally.', value: 'Apex REST' },
+  { name: 'Data migration', line: 'Data Loader, Bulk API and row-lock retries in batch Apex.', value: 'Bulk API' },
+  { name: 'Security and access', line: 'Profiles, permission sets, sharing rules and FLS.', value: 'Sharing' },
+  { name: 'Screens', line: 'LWC, Aura, Visualforce and Experience Cloud.', value: 'Lightning' },
+  { name: 'Automation', line: 'Flows, Platform Events and Queueable jobs.', value: 'Flows' },
+];
+
+const steps = [
+  {
+    title: 'Apex and LWC in a scratch org',
+    line: 'Apex, LWC and Flows in VS Code, with Salesforce CLI and Git.',
+    img: 'img/step-build-code.jpg', w: 840, h: 643,
+    alt: 'The RecordAccessExplainer Apex class on GitHub',
+  },
+  {
+    title: 'Apex tests on every pull request',
+    line: 'Each pull request runs in a fresh scratch org, then UAT.',
+    img: 'img/step-test-ci.jpg', w: 840, h: 560,
+    alt: 'A passing GitHub Actions run: static analysis and scratch-org tests',
+  },
+  {
+    title: 'Releases and on-call support',
+    line: 'Production releases, post-release fixes and on-call for critical incidents.',
+    img: 'img/step-release.jpg', w: 840, h: 522,
+    alt: 'The access-explainer v0.2.2 release on GitHub',
+  },
+];
+
+const experience = [
+  { name: 'Software Engineer, Dealermatix', line: 'Five clients on the DealerPro managed package.', value: 'Jan 2025 – now' },
+  { name: 'Paper manufacturer', line: 'Failed SAP integrations re-triggered: 40% better recovery.', value: 'SAP via PI' },
+  { name: 'Electric-vehicle maker', line: 'An API that checks a purchase by mobile number.', value: 'Apex REST' },
+  { name: 'Consumer-electronics brand', line: 'A major requirement delivered at go-live.', value: 'Go-live' },
+  { name: 'Tools', line: 'VS Code, Salesforce CLI, Git, Postman, Data Loader.', value: 'Daily' },
+  { name: 'B.E. Information Technology', line: 'UIET, Panjab University. CGPA 8.71 of 10.', value: '2021 – 2025' },
+];
+
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>';
+const mark = `<img class="ag-mark" src="${u('favicon.svg')}" width="24" height="24" alt="">`;
+const markLight = `<img class="ag-mark" src="${u('mark-light.svg')}" width="24" height="24" alt="" loading="lazy">`;
 ---
 
-<Base>
-  <Nav />
-  <main id="main">
-    <Hero />
-    <Projects />
-    <Experience />
-    <Skills />
-    <Credentials />
-    <Contact />
-  </main>
-  <Footer />
-</Base>
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={site}>
+<meta property="og:type" content="website">
+<meta property="og:title" content={title}>
+<meta property="og:description" content="Integrations, data migration, sharing and LWC on Salesforce, plus two open-source packages.">
+<meta property="og:url" content={site}>
+<meta property="og:image" content={`${site}share.jpg`}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href={u('favicon.svg')} type="image/svg+xml">
+<link rel="icon" href={u('favicon-32.png')} sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href={u('apple-touch-icon.png')}>
+<meta name="theme-color" content="#fafafa">
+<script is:inline type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Akshit Gupta', jobTitle: 'Salesforce Developer',
+  url: site, address: { '@type': 'PostalAddress', addressLocality: 'Mohali', addressCountry: 'IN' },
+  worksFor: { '@type': 'Organization', name: 'Dealermatix' }, sameAs: [github, linkedin, trailhead],
+})}></script>
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href={u('assets/system.css')}>
+<link rel="stylesheet" href={u('assets/ui/cards.css')}>
+<link rel="stylesheet" href={u('assets/motion/motion.css')}>
+<link rel="stylesheet" href={u('assets/backgrounds/backgrounds.css')}>
+<link rel="stylesheet" href={u('assets/layout/layout.css')}>
+<link rel="stylesheet" href={u('assets/icons/icon.css')}>
+<style is:inline>
+:root {
+  --p-bg: #fafafa; --p-surface: #ffffff; --p-ink: #171717; --p-muted: #4d4d4d;
+  --p-accent: #171717; --p-accent-ink: #fafafa; --p-action: #171717; --p-action-ink: #fafafa;
+  --p-inv-bg: #171717; --p-inv-surface: #242424; --p-inv-ink: #fafafa; --p-inv-muted: #9b9b9b;
+  --p-inv-accent: #fafafa; --p-inv-accent-ink: #171717; --p-inv-action: #fafafa; --p-inv-action-ink: #171717;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script is:inline src={u('assets/backgrounds/backgrounds.js')}></script>
+<script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href={u('assets/moments/moments.js')}>
+<link rel="modulepreload" href={u('assets/moments/lib.js')}>
+<link rel="modulepreload" href={u('assets/moments/word-highlight/moment.js')}>
+<!-- page CSS: the client's mark in the logo, and the steps' panel height -->
+<style is:inline>
+  .ag-mark { flex: none; display: block; }
+  a, button { touch-action: manipulation; }
+  /* the client's headshot is a circle on black corners: a round crop inside a flat panel on the split line */
+  .portrait { display: grid; align-content: start; }
+  .portrait__face { width: min(100%, 360px); aspect-ratio: 1; border-radius: 999px; overflow: clip; }
+  .portrait__face > img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); }
+  #projects .tile { --tile-ratio: 16 / 10; }
+  #process .panel { --p-h: 380px; }
+  #process .panel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  /* screens at the shorter widths (layout-v4.md section 2): two-screen sections where the stack runs long */
+  @media (min-width: 1024px) and (max-width: 1279px) { #services, #process { --h: 2; } }
+  .services__photo { aspect-ratio: 4 / 3; }
+  @media (min-width: 640px) and (max-width: 1023px) { #services, #process { --h: 2; } #projects .tile { --tile-ratio: 4 / 5; } .services__photo { aspect-ratio: 1; }
+    #experience .grid--top > .span-5 { grid-column: 1 / span 8; } #experience .grid--top > .portrait { grid-column: 9 / span 4; } }
+  @media (max-width: 639px) { .hero .ly-float { display: none; } #process .panel { --p-h: 220px; } }
+</style>
+</head>
+<body>
+<!-- type: service
+     deal: hero split (re-dealt from photo), nav-centre, close close-type (re-dealt from close-photo), footer-dark,
+     rhythm space, buttons arrow, mark: the client's AG tile; palette and face from the client's DESIGN.md (start.mjs brand, geist)
+     moments: word-highlight in #result -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top" translate="no"><Fragment set:html={mark} />Akshit Gupta</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#services">Services</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects">Projects</a></div>
+      <div class="nav__item"><a class="nav__link" href="#process">Process</a></div>
+      <div class="nav__item"><a class="nav__link" href="#experience">Experience</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href={cv} download>CV</a>
+      <a class="btn btn--primary" href={email}>Email Akshit</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Platform Developer I, 30-day notice</p>
+        <h1 id="hero-h">Salesforce developer for integrations</h1>
+        <p class="hero__lead">2+ years of Apex REST endpoints, batch jobs, LWC and Flows for five clients, connected to SAP, Dynamics 365, Tally and FTP.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={email}>Email Akshit<Fragment set:html={arrow} /></a>
+          <a class="btn btn--secondary" href="#projects">See the projects</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src={u('img/access-explainer-tab.jpg')} srcset={`${u('img/access-explainer-tab-700.jpg')} 700w, ${u('img/access-explainer-tab.jpg')} 1256w`} sizes="(max-width: 639px) 342px, (max-width: 1023px) 724px, 628px" width="1256" height="1420" alt="Access Explainer in a Salesforce org, showing why a demo user can read and edit a project but not delete it" style="--ly-pos: 50% 0%" fetchpriority="high" data-source="client" data-subject="access-explainer, Akshit's open-source Salesforce tool">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">access-explainer</span><span>v0.2.2</span></div>
+          <div class="ly-float__title">98.9% of access explained in 5 client sandboxes</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section statement" id="result" data-moment="word-highlight" aria-label="A result">
+    <div class="wrap">
+      <p class="t-label">A result from client work</p>
+      <p class="mo-wh__text">At a paper manufacturer, a nightly SAP master-data sync was failing silently. I rebuilt it with external-ID upserts and per-row error logging, and nightly errors fell from about 1,800 to <strong>zero</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="services" style="--hm: 2" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="services-h">What I build on Salesforce</h2>
+            <p>Five client engagements at Dealermatix, across sales, purchase, inventory and service.</p>
+          </div>
+          <ul class="rows">
+            {services.map((s) => (
+              <li><span class="rows__name">{s.name}</span><p>{s.line}</p><span class="rows__value">{s.value}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="frame frame--photo span-6 start-7 services__photo">
+          <img class="frame__img" src={u('img/apex-resilience-article.jpg')} srcset={`${u('img/apex-resilience-article-700.jpg')} 700w, ${u('img/apex-resilience-article.jpg')} 1256w`} sizes="(max-width: 639px) 342px, (max-width: 1023px) 724px, 628px" width="1256" height="942" alt="The apex-resilience write-up on GitHub: classification comes before retry" loading="lazy" style="object-position: top left" data-source="client" data-subject="Akshit's write-up on integration retries">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects" style="--hm: 2" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-h">Two open-source Salesforce packages</h2>
+        <p>Both ship as unlocked packages, with CI, scratch-org tests and written design records.</p>
+      </div>
+      <div class="grid">
+        <a class="tile span-6" href="https://github.com/akshit-1313/apex-resilience">
+          <div class="tile__media"><img src={u('img/apex-resilience-readme.jpg')} srcset={`${u('img/apex-resilience-readme-700.jpg')} 700w, ${u('img/apex-resilience-readme.jpg')} 1256w`} sizes="(max-width: 639px) 342px, (max-width: 1023px) 724px, 628px" width="1256" height="837" alt="The apex-resilience README: three verdicts for every integration failure" loading="lazy" style="object-position: top left" data-source="client" data-subject="apex-resilience on GitHub"></div>
+          <div class="tile__head"><h3 translate="no">apex-resilience</h3><span class="tile__price">v0.1.0</span></div>
+          <p>Classifies each integration failure before anything is retried.</p>
+        </a>
+        <a class="tile span-6" href="https://github.com/akshit-1313/access-explainer">
+          <div class="tile__media"><img src={u('img/access-explainer-agreement.jpg')} srcset={`${u('img/access-explainer-agreement-700.jpg')} 700w, ${u('img/access-explainer-agreement.jpg')} 1256w`} sizes="(max-width: 639px) 342px, (max-width: 1023px) 724px, 628px" width="1256" height="837" alt="The access-explainer demo notes: agreement with Salesforce for every user in a Developer Edition" loading="lazy" style="object-position: top left" data-source="client" data-subject="access-explainer on GitHub"></div>
+          <div class="tile__head"><h3 translate="no">access-explainer</h3><span class="tile__price">v0.2.2</span></div>
+          <p>Explains who can see a record; 783 of 784 verdicts match Salesforce.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process" style="--hm: 2" aria-labelledby="process-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="process-h">How I ship a change in 3 steps</h2>
+      </div>
+      <div class="grid">
+        {steps.map((s, i) => (
+          <article class="card card--row span-4">
+            <span class="step-num">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.line}</p>
+            <div class="panel"><img src={u(s.img)} srcset={`${u(s.img.replace('.jpg', '-480.jpg'))} 480w, ${u(s.img)} 840w`} sizes="(max-width: 1023px) 342px, 410px" width={s.w} height={s.h} alt={s.alt} loading="lazy" data-source="client" data-subject="Akshit's work on GitHub"></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" style="--hm: 2" aria-labelledby="experience-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="experience-h">Clients, roles and education</h2>
+          </div>
+          <ul class="rows">
+            {experience.map((e) => (
+              <li><span class="rows__name">{e.name}</span><p>{e.line}</p><span class="rows__value">{e.value}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="frame span-6 start-7 portrait">
+          <div class="portrait__face"><img src={u('img/akshit-gupta.jpg')} width="500" height="500" alt="Akshit Gupta" loading="lazy" data-source="client" data-subject="Akshit Gupta"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Email Akshit about a Salesforce role</h2>
+        <p>Based in Mohali. Open to roles anywhere in India, remote, hybrid or on-site.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href={email}>Email Akshit<Fragment set:html={arrow} /></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo footer__mark" href="#top" translate="no"><Fragment set:html={markLight} />Akshit Gupta</a>
+          <p class="footer__lede">Salesforce developer in Mohali, India.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Site</h3><ul><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li><li><a href="#experience">Experience</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Code</h3><ul><li><a href="https://github.com/akshit-1313/apex-resilience" translate="no">apex-resilience</a></li><li><a href="https://github.com/akshit-1313/access-explainer" translate="no">access-explainer</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Profiles</h3><ul><li><a href={github}>GitHub</a></li><li><a href={linkedin}>LinkedIn</a></li><li><a href={trailhead}>Trailhead</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Résumé</h3><ul><li><a href={cv} download>CV</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; {year} Akshit Gupta</span>
+        <span>Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href={email}>Email Akshit</a>
+</nav>
+
+<script is:inline type="module" src={u('assets/system.js')}></script>
+<script is:inline type="module" src={u('assets/motion/motion.js')}></script>
+<script is:inline type="module" src={u('assets/layout/layout.js')}></script>
+</body>
+</html>
