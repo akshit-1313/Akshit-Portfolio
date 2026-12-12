@@ -1,4 +1,3 @@
-<!-- From VoltAgent/awesome-design-md (design-md/vercel), MIT licence. An inspired interpretation, not Vercel's own document. -->
 ---
 version: alpha
 name: Vercel-Inspired-design-analysis
@@ -735,3 +734,5 @@ The brand uses STACKED shadows — multiple small offsets layered to fake natura
 - Don't promote the geometric sans to weight 700. The brand's display ceiling is 600.
 - Don't pair the marketing 100-px pill CTA shape with the 6-px nav radius on the same screen — pick a scale and stay there.
 - Don't set body paragraphs in the mono face. The mono is for code + technical labels only.
+
+<!-- From VoltAgent/awesome-design-md (design-md/vercel), MIT licence. An inspired interpretation, not Vercel's own document. -->
