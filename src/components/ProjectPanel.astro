@@ -1,0 +1,115 @@
+---
+import Icon from './Icon.astro';
+import type { Project, Tone } from '../data/site';
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+
+const tone: Record<Tone, { pill: string; bar: string }> = {
+  ok: { pill: 'bg-ok-soft text-ok', bar: 'bg-ok' },
+  retry: { pill: 'bg-retry-soft text-retry', bar: 'bg-retry' },
+  terminal: { pill: 'bg-terminal-soft text-terminal', bar: 'bg-terminal' },
+  poison: { pill: 'bg-poison-soft text-poison', bar: 'bg-poison' },
+};
+---
+
+<article class="card flex flex-col overflow-hidden" aria-labelledby={`project-${p.name}`}>
+  <!-- Header -->
+  <div class="p-6 sm:p-8">
+    <p class="eyebrow">{p.kind}</p>
+    <h3 id={`project-${p.name}`} class="mt-3 font-mono text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
+      {p.name}
+    </h3>
+    <p class="mt-3 text-lg font-medium leading-snug text-ink text-balance">{p.tagline}</p>
+    <p class="mt-3 leading-relaxed text-ink-2 text-pretty">{p.summary}</p>
+    {
+      p.status && (
+        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Status">
+          {p.status.map((s, i) => (
+            <li class="chip">
+              {i === 0 && <span class="size-1.5 rounded-full bg-ok" aria-hidden="true" />}
+              {s}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+
+  <!-- Key idea -->
+  {
+    p.ideas && (
+      <div class="border-t border-line px-6 py-5 sm:px-8">
+        {p.ideasTitle && <p class="text-sm font-semibold text-ink">{p.ideasTitle}</p>}
+        <ol class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3" aria-label="Key idea">
+          {p.ideas.map((v) => (
+            <li class="relative overflow-hidden rounded-lg border border-line bg-surface p-3">
+              <span class:list={['absolute inset-x-0 top-0 h-0.5', tone[v.tone].bar]} aria-hidden="true" />
+              <span class:list={['inline-block rounded px-1.5 py-0.5 font-mono text-[0.68rem] font-semibold tracking-wide', tone[v.tone].pill]}>
+                {v.key}
+              </span>
+              <p class="mt-2 text-[0.85rem] leading-snug text-ink">{v.meaning}</p>
+              <p class="mt-1.5 font-mono text-[0.7rem] leading-snug text-muted">{v.examples}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )
+  }
+
+  <!-- Highlights -->
+  {
+    p.highlights && (
+      <ul class="grid grid-cols-1 gap-x-6 gap-y-5 border-t border-line bg-surface-2/50 px-6 py-6 sm:grid-cols-2 sm:px-8">
+        {p.highlights.map((h) => (
+          <li>
+            <h4 class="flex items-center gap-2 font-semibold text-ink">
+              <Icon name="check" size={16} class="shrink-0 text-ok" />
+              {h.title}
+            </h4>
+            <p class="mt-1.5 pl-6 text-[0.9rem] leading-relaxed text-ink-2">{h.body}</p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <!-- Figures, practice, links -->
+  <div class="mt-auto border-t border-line px-6 py-6 sm:px-8">
+    {
+      p.stats && (
+        <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line">
+          {p.stats.map((s) => (
+            <div class="flex flex-col bg-surface p-4">
+              <dt class="order-2 mt-1 text-[0.8rem] leading-snug text-muted">{s.label}</dt>
+              <dd class="order-1 text-2xl font-semibold tracking-tight text-ink">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )
+    }
+    {
+      p.note && (
+        <p class="mt-5 flex gap-2 text-[0.9rem] leading-relaxed text-ink-2">
+          <Icon name="shield-check" size={18} class="mt-0.5 shrink-0 text-ok" />
+          {p.note}
+        </p>
+      )
+    }
+    <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+      {p.tags.map((t) => <li class="chip">{t}</li>)}
+    </ul>
+    <div class="mt-6 flex flex-wrap gap-3">
+      {
+        p.links.map((l, i) => (
+          <a href={l.href} class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']} rel="noopener" target="_blank">
+            <Icon name={l.icon} size={17} />
+            {l.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</article>

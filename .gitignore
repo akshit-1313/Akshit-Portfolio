@@ -17,8 +17,3 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
-
-dist-check/
-.taste-skill/
-shots/
-.claude/skills/
