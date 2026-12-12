@@ -177,6 +177,44 @@ export const projects: Project[] = [
   },
 ];
 
+// "What I build on Salesforce": one row per kind of work, with the main tool on the right.
+export const services = {
+  title: 'What I build on Salesforce',
+  lead: 'Five client engagements at Dealermatix, across sales, purchase, inventory and service.',
+  rows: [
+    { name: 'Integrations', line: 'Apex REST and batch jobs for SAP, Dynamics 365, Tally.', value: 'Apex REST' },
+    { name: 'Data migration', line: 'Data Loader, Bulk API and row-lock retries in batch Apex.', value: 'Bulk API' },
+    { name: 'Security and access', line: 'Profiles, permission sets, sharing rules and FLS.', value: 'Sharing' },
+    { name: 'Screens', line: 'LWC, Aura, Visualforce and Experience Cloud.', value: 'Lightning' },
+    { name: 'Automation', line: 'Flows, Platform Events and Queueable jobs.', value: 'Flows' },
+  ],
+};
+
+// "How I ship a change in 3 steps": each step with a real screenshot from the open-source repositories.
+export const process = {
+  title: 'How I ship a change in 3 steps',
+  steps: [
+    {
+      title: 'Apex and LWC in a scratch org',
+      line: 'Apex, LWC and Flows in VS Code, with Salesforce CLI and Git.',
+      img: 'img/step-build-code.jpg', small: 'img/step-build-code-480.jpg', w: 840, h: 643,
+      alt: 'The RecordAccessExplainer Apex class on GitHub',
+    },
+    {
+      title: 'Apex tests on every pull request',
+      line: 'Each pull request runs in a fresh scratch org, then UAT.',
+      img: 'img/step-test-ci.jpg', small: 'img/step-test-ci-480.jpg', w: 840, h: 560,
+      alt: 'A passing GitHub Actions run: static analysis and scratch-org tests',
+    },
+    {
+      title: 'Releases and on-call support',
+      line: 'Production releases, post-release fixes and on-call for critical incidents.',
+      img: 'img/step-release.jpg', small: 'img/step-release-480.jpg', w: 840, h: 522,
+      alt: 'The access-explainer v0.2.2 release on GitHub',
+    },
+  ],
+};
+
 export const experience = [
   {
     company: 'Dealermatix',

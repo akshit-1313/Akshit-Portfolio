@@ -1,0 +1,25 @@
+---
+import { services } from '../data/site';
+---
+
+<section id="services" class="border-t border-line py-16 sm:py-20" aria-labelledby="services-title">
+  <div class="container-page grid grid-cols-1 gap-10 lg:grid-cols-[17rem_1fr] lg:gap-16">
+    <div>
+      <p class="eyebrow">Services</p>
+      <h2 id="services-title" class="section-title mt-3">{services.title}</h2>
+      <p class="mt-4 leading-relaxed text-ink-2 text-pretty">{services.lead}</p>
+    </div>
+
+    <ul class="divide-y divide-line border-y border-line">
+      {
+        services.rows.map((r) => (
+          <li class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 py-5">
+            <h3 class="font-semibold text-ink">{r.name}</h3>
+            <p class="col-start-1 leading-relaxed text-ink-2">{r.line}</p>
+            <span class="col-start-2 row-start-1 text-right font-mono text-sm text-muted">{r.value}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

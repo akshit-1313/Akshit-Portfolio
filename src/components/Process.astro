@@ -1,0 +1,44 @@
+---
+import { process } from '../data/site';
+import { withBase } from '../lib/url';
+---
+
+<section id="process" class="border-t border-line py-16 sm:py-20" aria-labelledby="process-title">
+  <div class="container-page">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Process</p>
+      <h2 id="process-title" class="section-title mt-3">{process.title}</h2>
+    </div>
+
+    <ol class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        process.steps.map((s, i) => (
+          <li class="card flex flex-col overflow-hidden">
+            <div class="p-6">
+              <span
+                class="grid size-9 place-items-center rounded-full border border-line-strong font-mono text-sm text-ink"
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              <h3 class="mt-4 text-lg font-semibold tracking-tight text-ink">{s.title}</h3>
+              <p class="mt-2 leading-relaxed text-ink-2">{s.line}</p>
+            </div>
+            <div class="mx-6 mt-auto h-64 overflow-hidden rounded-t-xl border-x border-t border-line bg-surface-2">
+              <img
+                src={withBase(s.img)}
+                srcset={`${withBase(s.small)} 480w, ${withBase(s.img)} 840w`}
+                sizes="(max-width: 767px) 90vw, (max-width: 1023px) 45vw, 340px"
+                width={s.w}
+                height={s.h}
+                alt={s.alt}
+                loading="lazy"
+                class="h-full w-full object-cover object-left-top"
+              />
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
